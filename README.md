@@ -2,7 +2,7 @@
 
 Yuanhongde Wang · December 2026 · Preprint
 
-[Preprint (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Verification](verification/README.md)
+[Preprint (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Verification](verification/README.md) · [Zenodo archive](https://doi.org/10.5281/zenodo.25202308)
 
 This preprint answers [Question 10.9 of Greenfeld and Tao](https://arxiv.org/pdf/2211.15847v3#page=48) affirmatively in the substitutive sense motivated by Labbé. It constructs one tiling by their actual tile whose free-lattice translation hull is mutually locally derivable with a primitive recognizable square-block substitution. Each recognized level groups whole copies of the original tile.
 

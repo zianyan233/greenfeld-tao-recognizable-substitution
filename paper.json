@@ -23,5 +23,6 @@
     }
   ],
   "verification": "Lean 4.33.1 verifies the finite child-carry and state arithmetic under stated digit laws; eight named independent-import checks. The encoding, recognizability and full hull argument are in the preprint.",
-  "aiDisclosure": "AI tools materially assisted the research, proof checks and preparation. The preprint has not undergone external journal peer review."
+  "aiDisclosure": "AI tools materially assisted the research, proof checks and preparation. The preprint has not undergone external journal peer review.",
+  "zenodoDoi": "10.5281/zenodo.25202308"
 }
