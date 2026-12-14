@@ -1,0 +1,518 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\setmainfont{lmroman10-regular.otf}[Path=fonts/,BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setmathfont{latinmodern-math.otf}[Path=fonts/]
+\setlength{\emergencystretch}{2em}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\cent}{\mathrm A}
+\newcommand{\orb}{\mathcal X}
+\newcommand{\alphab}{\mathcal L}
+\DeclareMathOperator{\bits}{bits}
+
+\title{A recognizable substitution for a Greenfeld--Tao tiling}
+\author{Yuanhongde Wang}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a tiling by the Greenfeld--Tao tile in
+\(\ZZ^2\times G_0\) whose \(\ZZ^2\)-translation hull is mutually locally
+derivable with a primitive recognizable square-block substitution.
+The substitution acts on finite collars of the actual center fibers.
+At each level, its blocks give uniquely determined patches of whole
+translates of the original tile. This gives an affirmative answer to
+Question~10.9 of Greenfeld and Tao in the substitutive interpretation
+they motivate by Labb\'e's work.
+\end{abstract}
+
+\section{Statement and setting}
+
+In the last subsection of their paper on the periodic tiling
+conjecture, Greenfeld and Tao ask whether any tiling by their
+aperiodic tile can be interpreted as a substitution
+tiling~\cite[{\S}10.6, Question~10.9, author PDF p.~48]{GT}.
+Their question concerns the tile \(F\) in Theorem~1.4, in a group of
+the form \(\ZZ^2\times G_0\) with \(G_0\) a finite abelian
+\(2\)-group. It is distinct from their preceding problem of
+classifying the entire space of such tilings with its full group
+action.
+
+Write \(\cent\oplus F=\Gamma\) when the translates
+\(\{a+F:a\in\cent\}\) partition \(\Gamma\). For
+\(\Gamma=\ZZ^2\times G_0\) we represent \(\cent\) by the
+finite-alphabet array
+\[
+ \mathrm a_{\cent}(x)=\{g\in G_0:(x,g)\in\cent\},\qquad x\in\ZZ^2.
+\]
+Throughout, the translation hull of this array means the orbit
+closure under the subgroup \(\ZZ^2\times\{0\}\), with
+\((T_t B)(x)=B(x+t)\) on arrays. Two such hulls are \emph{mutually
+locally derivable} if mutually inverse maps between them commute with
+these shifts and determine an output cell from a fixed finite
+neighborhood of the input cell.
+
+\begin{theorem}\label{thm:main}
+Fix a sufficiently large power of two \(q=2^{s_0}\) as in
+Greenfeld--Tao, and take \(N=q^2\). Take the tile \(F\) obtained by
+their equations, using the compatible-Boolean pair gadgets described
+below and any rigid partition in their Theorem~3.1. There exists an
+actual center set \(\cent\) for \(F\) in \(\ZZ^2\times G_0\) such that:
+\begin{enumerate}
+\item The \(\ZZ^2\)-hull of \(\mathrm a_{\cent}\) is mutually locally
+derivable with a minimal subshift of a primitive recognizable
+\(q\times q\) block substitution. The radii from the center array to
+the substitution array and back are \(N+1\) and \(0\), respectively,
+in the max norm on \(\ZZ^2\).
+\item The substitution grids group the original translates of \(F\)
+into nested patches of whole tiles. The grid and the collared type
+at every fixed level are locally determined by the partition into
+the original translates, even when their centers are not supplied
+as marks.
+\end{enumerate}
+\end{theorem}
+
+Labb\'e's result on Jeandel--Rao tilings identifies a minimal
+subsystem and a recognizable hierarchy of patches, although the
+original tile set itself is not self-similar~\cite[Theorem~1 and the
+discussion following it]{Labbe}. This is the interpretation used in
+Theorem~\ref{thm:main}. Our square blocks index centers in the free
+lattice coordinates. An original tile in such a block may extend
+past its sides. The theorem states neither a dissection of a
+geometrically dilated \(F\) nor a substitution description of the
+whole \(\ZZ^2\times G_0\) tiling space.
+
+\section{A pointwise lift to the original tile}
+
+\subsection{The input and the polarity field}
+
+For \(t\ne0\), let \(f_q(t)\) be the residue in
+\(\{1,\ldots,q-1\}\) obtained by dividing \(t\) by the largest
+power of \(q\) that divides it. Set \(f_q(0)=1\), as in
+Greenfeld--Tao~\cite[{\S}7.1, (7.2)--(7.3)]{GT}. Thus for all
+\(u\in\ZZ\),
+\begin{equation}\label{eq:basic}
+ f_q(qu)=f_q(u),\qquad f_q(qu+a)=a\quad(1\le a<q).
+\end{equation}
+No primality assertion about \(q\) is involved. We use the
+representatives \(0,\ldots,q-1\) for residues modulo \(q\).
+
+For \(x=(i,j)\in\ZZ^2\) and \(1\le n\le N\), define
+\[
+ L_n(x)=i+nj,\qquad u_n(x)=L_n(x)\bmod q,\qquad
+ v_n(x)=f_q(L_n(x)).
+\]
+The board filling \((n,m)\mapsto f_q(m)\), with identity good-column
+permutations, is the standard solution in
+\cite[Example~7.5]{GT}. In particular, along the line \(m=i+jn\)
+its values are \(f_q(i+jn)\), and the first and second registers
+agree when the first is nonzero. Let \(\beta_{a,b,n}\) be the
+binary digits of these registers, with \(a=0\) for \(u_n\), \(a=1\)
+for \(v_n\), and \(0\le b<s_0\), as in
+\cite[(7.5)--(7.6)]{GT}.
+
+Put \(D=(\ZZ/2\ZZ)^3\), \(G=\ZZ^2\times D\), and denote the three
+standard generators of \(D\) by \(e,e',e''\), also viewed as
+elements of \(G\). For \(g=(\epsilon,\epsilon',\epsilon'')\in D\)
+write \(R_\epsilon(t)=\epsilon+(-1)^\epsilon t\) on bits. Take
+\begin{equation}\label{eq:raw}
+ \alpha_*(x,g)=\epsilon,\qquad
+ \alpha_{a,b,n}(x,g)=R_\epsilon(\beta_{a,b,n}(x)).
+\end{equation}
+This is the normalized witness in the proof of
+\cite[Theorem~4.16 assuming Theorem~7.8, author PDF p.~35]{GT}.
+We view its entries in a common group \(E=\ZZ/2^M\ZZ\) for a
+sufficiently large \(M\).
+
+For completeness, the three constraints of their property \(S\)
+hold as follows. The bit controlled by \(\alpha_*\) restores the
+unreflected register values since \(R_\epsilon^2\) is the identity.
+Those values satisfy the prescribed Sudoku row and good-column
+conditions, so the raw tuple belongs to the required symmetric
+Boolean set in every finite fiber. Next, the shift \((-n,1)\)
+leaves \(L_n\) unchanged. Finally, along \((1,0)\) any \(q\)
+consecutive \(u_n\) values run through every residue, for each
+\(n\). In a reflected fiber, complementing all \(s_0\) bits
+permutes these residues. This verifies the required Boolean
+periodized permutations also in those fibers.
+
+\subsection{The auxiliary functions can be chosen at the same site}
+
+An existential lift of a Sudoku configuration through a tiling
+encoding does not by itself give a local lift. We now specify all
+auxiliary values in the constructions of
+\cite[Propositions~6.5, 6.7 and 6.9]{GT}. A normalized Boolean
+coordinate here takes values \(0,1\) and complements along \(e\).
+
+In Proposition~6.5, the compatible Boolean constraint on a tuple
+is assembled from pair constraints. For any pair
+\(\alpha_1,\alpha_2\) occurring below, choose
+\[
+ \tau'(x,g)=\mathbf 1_{\epsilon=\epsilon'},\qquad
+ \tau''(x,g)=\mathbf 1_{\epsilon=\epsilon''}.
+\]
+These coordinates complement along \(e\) and are invariant under
+\(\langle e+e',e''\rangle\) and
+\(\langle e',e+e''\rangle\), respectively. The inputs are
+\(\langle e',e''\rangle\)-invariant normalized Booleans. For
+\(i=1,2\), write
+\[
+ \alpha_i+\tau'+\tau''=2\beta_i+\gamma_i
+\]
+by binary expansion in \(\{0,1,2,3\}\). The left side is sent to
+\(3-(\alpha_i+\tau'+\tau'')\) by the \(e\)-shift, so both new
+digits complement. These choices verify the six witness conditions
+in Proposition~6.5, with the two additive constants equal to
+zero. In each use take a connected set of pair constraints, or
+all pairs, and give the auxiliary coordinates of distinct
+gadgets distinct names.
+
+In Proposition~6.7, the symmetric Boolean set encoded by \(S\)
+has odd dimension \(W=1+2s_0N\). Intersect the complements of
+its forbidden pairs of opposite patterns, treating each pair
+separately as in the source. For one such pair choose a
+representative \(\eta=(\eta_i)_{i=1}^W\). With the coordinates
+of \eqref{eq:raw} written \(\alpha_i\), put
+\[
+ d=\sum_{i=1}^W R_{\eta_i}(\alpha_i).
+\]
+Both forbidden patterns are excluded, hence \(1\le d\le W-1\).
+The \(e\)-shift sends \(d\) to \(W-d\). For \(1\le \ell\le W-2\)
+set
+\[
+ \delta_\ell=
+ \begin{cases}
+ \mathbf 1_{\ell<d},&d<W/2,\\
+ \mathbf 1_{\ell\ge W-d},&d>W/2.
+ \end{cases}
+\]
+There is no equality case. In both cases \(\sum_\ell\delta_\ell=d-1\),
+and the \(\delta_\ell\) complement under \(e\). They are
+\(\langle e',e''\rangle\)-invariant and compatible with the raw
+coordinates. In the ambient cyclic group they satisfy the required
+relation
+\[
+ \sum_{i=1}^W(-1)^{\eta_i}\alpha_i
+   =\sum_{\ell=1}^{W-2}\delta_\ell+1-\sum_{i=1}^W\eta_i .
+\]
+Apply the pair choices just given to this enlarged compatible tuple.
+A common modulus \(2^M>2W+4\) suffices for this construction.
+
+The periodized permutation constraint uses the direct equation
+(6.10) in Proposition~6.9 and the compatible pairs already
+handled. The offsets \(j(1,0)\) in that equation are distinct,
+and the first bits at those offsets exhaust all parity cosets.
+Directional constraints and linear constraints use
+Corollaries~5.4 and~5.5, and ordinary Boolean constraints use
+(6.2)--(6.3); these are direct equations, with no other function
+values to choose. Finally, the lifts and conjunctions in
+Lemma~4.22 form products with unused coordinate groups and retain
+the separately named auxiliary functions. Thus the above lists all
+added function choices in this presentation of \(S\).
+
+Let \(H\) be the product of the raw and auxiliary coordinate
+groups, and let \(\widehat\alpha:G\to H\) be the resulting tuple
+viewed as one function. It satisfies the source's expressible
+functional system. At any \(x\) its values in all fibers \(g\in D\)
+are determined by the registers \((u_n(x),v_n(x))_{n=1}^N\).
+Conversely, those registers are read directly from its named
+raw coordinates at \((x,0)\), where \(\alpha_*=0\).
+
+\subsection{The actual center set}
+
+Let
+\[
+ \cent_{\mathrm{sys}}=\{(x,g,\widehat\alpha(x,g)):
+                         x\in\ZZ^2,\ g\in D\}\subset G\times H.
+\]
+For the vertical test and equation tiles \(F_1,\ldots,F_m\)
+of \cite[Theorem~4.1, (4.3)--(4.5)]{GT}, this is a center set
+for every equation. The vertical test is automatic for a graph.
+In a functional equation with offsets \(h_j\) and summand
+sets \(E_j\subset H\), the tile summand over \(-h_j\) contributes
+over base \(z\) the fiber
+\(\widehat\alpha(z+h_j)+E_j\). These are exactly the disjoint
+summands of the functional equation. This explains the sign of
+the shifts in the actual tiling equation.
+
+Take a cyclic \(2\)-group \(C\) and any rigid partition
+\(C=\biguplus_{r=1}^m C_r\) as in
+\cite[Lemma~3.2 and Theorem~3.1]{GT}. Their single tile and
+our chosen center set are
+\begin{equation}\label{eq:tile}
+ F=\biguplus_{r=1}^m (F_r\times C_r),\qquad
+ \cent=\cent_{\mathrm{sys}}\times\{0\},
+ \qquad G_0=D\times H\times C.
+\end{equation}
+Indeed, disjointness and covering follow from
+\[
+ \cent\oplus F
+   =\biguplus_{r=1}^m
+         \bigl((\cent_{\mathrm{sys}}\oplus F_r)\times C_r\bigr)
+   =\ZZ^2\times G_0 .
+\]
+In particular, the center array is one by the stated \(F\);
+it has one center per \(D\)-fiber at each free base site. No
+extra marks have been added to these placements.
+
+\section{The finite substitution}
+
+\subsection{Collars and the rule}
+
+At \(x\in\ZZ^2\), store the finite state
+\begin{equation}\label{eq:collar}
+ B(x)=\bigl(u_n(x),\ v_{n,c}(x):\,1\le n\le N,\ 0\le c\le n+1\bigr),
+ \qquad v_{n,c}(x)=f_q(L_n(x)+c).
+\end{equation}
+The \(n\)-th residue \(u_n(x)\) occurs once in this state.
+Since \(L_n(x+(c,0))=L_n(x)+c\), \(B(x)\) is read from the
+center array in radius at most \(N+1\). In reverse, the residues
+and the \(c=0\) digits recover the exact center fiber at \(x\)
+by the pointwise lift above, in radius zero. The resulting
+sliding block maps invert each other on the two generating
+orbits; by continuity and shift equivariance they invert each
+other on the full \(\ZZ^2\)-hulls. In particular the collar is
+not an additional hidden label.
+
+Let \(\alphab=\{B(x):x\in\ZZ^2\}\). For a state at parent site
+\(x\), the child at \(qx+(a,b)\), \(0\le a,b<q\), has \(n\)-th
+residue \(a+nb\bmod q\). For its \(c\)-digit, divide
+\[
+ a+nb+c=qh+r,\qquad 0\le r<q.
+\]
+The bound \(0\le a+nb+c\le q(n+1)\) ensures that the parent
+register \(h\) is available. Define the output digit to be
+\begin{equation}\label{eq:rule}
+ \begin{cases}
+   r,& r\ne0,\\
+   v_{n,h}(x),& r=0.
+ \end{cases}
+\end{equation}
+This is exactly the child digit in \eqref{eq:collar}, since
+\(L_n(qx+(a,b))+c=q(L_n(x)+h)+r\) and \eqref{eq:basic} applies
+also at zero and for negative arguments. Thus the rule defines a
+\(q\times q\) substitution \(\theta\) on \(\alphab\) and
+\(\theta(B)=B\) on the grid \(q\ZZ^2\).
+
+The alphabet has a finite prescription: take the four seed
+states at \(\{-1,0\}^2\) and close under the child maps
+\eqref{eq:rule}. Repeated componentwise floor division by \(q\)
+takes every integer site to one of these four sites, and every
+iterated child of a realized state is itself realized. Hence
+this prescription gives exactly \(\alphab\).
+
+\subsection{Uniform recurrence, including singular digits}
+
+Take any finite pattern of \(B\) on a finite set of sites
+\(x+d\). The relevant integers in its digits are the finitely many
+\(L_n(x+d)+c\). Choose \(m\ge1\) larger than the exponent of
+\(q\) dividing each nonzero one. For \((s,t)\in\ZZ^2\), translate
+the patch by
+\[
+ q^m(1,0)+q^{m+1}(s,t).
+\]
+For each test integer the increment is \(q^m(1+q(s+nt))\).
+For a nonzero test integer this preserves its terminal nonzero
+digit, since its \(q\)-divisibility exponent is less than \(m\).
+For a zero test integer, the new integer has exact exponent
+\(m\) and terminal digit \(1=f_q(0)\). The residues are
+unchanged. This single return coset works also when several
+registers are singular simultaneously. Every finite pattern
+therefore recurs with bounded gaps.
+
+For any \(a\in\alphab\), every block \(\theta^k(a)\) appears
+in \(B\). Conversely, bounded-gap recurrence implies that every
+sufficiently large such square contains any prescribed finite
+pattern of \(B\), by keeping enough space for it away from the
+square boundary. Applied to the finite set of letters, this
+proves primitivity. Applied to every finite pattern, it proves
+equality of the substitution language and the language of \(B\).
+The substitution subshift is thus exactly the shift orbit closure
+\(\orb_B\) of \(B\), and it is minimal.
+
+\subsection{Recognition on the whole hull}
+
+On an aligned substitution image, its residues \(u_1,u_2\) at a
+site are \(a+b,a+2b\) modulo \(q\), for its child offset
+\((a,b)\). Hence \(b=u_2-u_1\) and \(a=2u_1-u_2\) modulo \(q\).
+This recovers the unique offset in \(\{0,\ldots,q-1\}^2\)
+and the grid at any observed site; it uses no modular division.
+
+Every \(Z\in\orb_B\) is a limit of translates \(T_{t_j}B\).
+Pass to a subsequence with \(t_j=qs_j+t_0\) for a single
+\(t_0\in\{0,\ldots,q-1\}^2\), and then take a convergent
+subsequence \(T_{s_j}B\to Y\in\orb_B\). The covariance
+\(T_{qs}\theta=\theta T_s\) gives \(Z=T_{t_0}\theta(Y)\).
+The same covariance and continuity give
+\(\theta(\orb_B)\subseteq\orb_B\). The grid phase \(t_0\) is
+unique by the first two residues.
+
+The parent letter can be reconstructed using just its recognized
+child square. Indeed, fix \(n\) and a parent register index
+\(0\le c\le n+1\). Choose \(a,b\in\{0,\ldots,q-1\}\) and
+\(c'\in\{0,\ldots,n+1\}\) such that
+\begin{equation}\label{eq:within}
+ a+nb+c'=qc .
+\end{equation}
+For fixed \(b\), the attainable sums fill the integer interval
+\([nb,nb+q+n]\); as \(b\) varies these intervals overlap and
+cover \([0,q(n+1)]\). Thus such a choice exists for every \(c\).
+By \eqref{eq:rule}, the \(c'\)-digit at child \((a,b)\) is the
+parent's \(c\)-digit. To determine the parent residue \(u_n\),
+use its digits at \(c=0,1,2\). For two distinct proposed
+residues, at least one of those three offsets avoids zero for
+both proposals. At such an offset the observed digit must equal
+the nonzero residue plus that offset modulo \(q\), giving
+different digits for the two proposals. This proves uniqueness
+of the residue. The test is well defined on all parent letters,
+since the relation on regular residues holds on the realized
+alphabet, and \(q\ge4\).
+
+Thus the parent configuration and phase are unique for every
+element of the hull, including its singular configurations.
+Iteration uniquely recognizes all levels. For example, if a
+configuration had a nonzero free-lattice period, its residue
+registers would make that period a multiple of \(q\), and the
+unique parent would then have the divided period. Iterating
+would make the original period divisible by every power of
+\(q\), a contradiction.
+
+\section{Whole-tile patches and local recovery}
+
+\subsection{Unmarked partitions and recognition radii}
+
+For the passage from the center set to the partition into
+unmarked copies of \(F\), first note that \(F\) has trivial
+translational stabilizer in \(\ZZ^2\times G_0\). If a period
+had a nonzero \(C\)-component \(c\), consider any nonempty
+\(C\)-fiber of \(F\). It contains some \(C_r\); its shifted
+fiber contains \(C_r+c\), which meets every \(C_s\) by the
+rigidity (3.2) in~\cite{GT}. A fiber is a union of entire
+\(C_s\), so that fiber, and hence the original one, is all of
+\(C\). It would follow that all \(F_r\) coincide, contradicting
+the vertical test and the Boolean equation (6.2), which has
+a summand at a nonzero \(G\)-offset. Thus \(c=0\).
+The putative period now preserves each \(F_r\); the vertical
+test forces it to lie in \(H\). Every raw or auxiliary coordinate
+is subject to the Boolean constraint (6.3) in one of the
+compatible pairs. Choose the free generator \(e_i=(1,0)\)
+of \(G\), with zero \(D\)-component, among the generators in
+that constraint. The four offsets \(0,e,e_i,e+e_i\) are
+distinct. At the singleton summand shifted by \(-e_i\), the
+fiber is \(\{0\}\) in the coordinate in question times all
+unused \(H\)-factors. Preserving that fiber forces the
+corresponding component of the period to be zero. This
+holds for every coordinate.
+
+Let \(R_F=\max_{f\in F}\|\pi_{\ZZ^2}(f)\|_\infty\).
+In the partition into individual tile classes, a candidate
+center \((x,g)\) is genuine if and only if all sites of its
+proposed copy \((x,g)+F\) lie in a single class. Every class
+has size \(|F|\); the trivial stabilizer ensures that equality
+with a class determines its center uniquely. The test reads
+base radius \(R_F\), with all finite fibers visible. Conversely,
+the tile class of a site \(z\) is determined by the unique
+center among \(z-f\), \(f\in F\), which can be read in the
+same radius. This uses membership in the individual tile
+classes, including for a disconnected tile, rather than just
+the set of covered sites.
+
+Each recognized level-\(k\) grid partitions the free coordinates
+into squares of side \(q^k\), and the grids are nested by the
+successive parent identities. For a block \(S\), take the patch
+\[
+ \mathcal P(S)=\{\,F+(x,g): x\in S,\ (x,g)\in\cent'\,\},
+\]
+where \(\cent'\) is the tiling at the hull point. These patches
+partition the set of original tiles at each level. They are
+nested, and a level-\(k\) patch is the disjoint union of its
+\(q^2\) immediate child patches. A type at level \(k\) and a
+block anchor determine the patch, by applying the center-fiber
+decoder to the corresponding \(\theta^k\)-block.
+
+The first-level containing block and its type can be read from
+the B-array within radius \(q-1\) about any site in that block,
+by \eqref{eq:within}. Reading a parent at parent-lattice
+displacement \(s\) increases this bound by \(q\|s\|_\infty\).
+Induction therefore gives radius \(q^k-1\) for the containing
+level-\(k\) block and its collared type in \(B\), and radius
+\(R_F+N+q^k\) from the original partition. The actual groupings
+do not depend on artificially assigning a whole \(F\) to the
+geometric interior of a square.
+
+\subsection{An example showing why these types use collars}
+
+For this rule, different collared types can have the same
+patch of unmarked original tiles. Take
+\(x_0=(-5,3)\) and \(x_1=x_0+(2q^3,0)\).
+The \(n=1,c=2\) parent digits at these two sites are \(1\)
+and \(2\), respectively, so the types differ. Nevertheless
+the level-\(k\) patches at the blocks anchored at \(q^k x_0\)
+and \(q^k x_1\) agree up to translation for every \(k\ge1\).
+To see this, write an offset's contribution \(a+nb=q^k h+r\)
+for \(0\le a,b<q^k\) and \(0\le r<q^k\). The raw first
+residue at the child does not depend on the parent. If \(r\ne0\),
+the raw terminal digit is that of \(r\) and likewise does not
+depend on the parent. If \(r=0\), it is \(f_q(L_n(x_i)+h)\).
+Here \(h\le n\); for \(n=1\) the tested integers
+\(L_1(x_0)+h\) are \(-2,-1\), while for \(n\ge2\) they are
+positive and at most \(4n-5<q^3\). Adding \(2q^3\) changes
+none of these terminal digits. All child center fibers therefore
+agree, as do the corresponding patches of whole \(F\)-translates.
+This example concerns the particular types and indexing used
+above; it does not preclude other substitution descriptions.
+
+\section{Context}
+
+Greenfeld's survey explicitly describes the Toeplitz structure
+of the one-variable \(f_p\) in the odd-prime version of the
+construction~\cite[{\S}6.4]{GSurvey}. The extra step here is
+a single finite rule for the actual two-dimensional center
+arrays in the \(2\)-power construction, together with its
+local inverse and the real whole-tile grouping. The conclusion
+is existential for the Greenfeld--Tao construction and does
+not describe other Sudoku solutions or the full tiling space.
+
+\paragraph{Acknowledgment and verification.}
+This work received substantial AI assistance. An accompanying exact
+Python script checks the carry and singular recurrence cases on
+bounded fixtures. Lean 4.33.1 verifies the finite-state and
+child-carry arithmetic given the one-dimensional digit laws.
+The encoding of actual tiles, recognizability and the hull
+argument are proved in the manuscript, not in Lean.
+
+\begin{thebibliography}{9}
+
+\bibitem{GT}
+R.~Greenfeld and T.~Tao,
+A counterexample to the periodic tiling conjecture,
+\emph{Ann. of Math.} \textbf{200} (2024), no.~1, 301--363.
+\href{https://doi.org/10.4007/annals.2024.200.1.5}
+{doi:10.4007/annals.2024.200.1.5}.
+References to manuscript pages are to the authors' final
+\href{https://arxiv.org/abs/2211.15847v3}{arXiv:2211.15847v3}.
+
+\bibitem{Labbe}
+S.~Labb\'e,
+Substitutive structure of Jeandel--Rao aperiodic tilings,
+\emph{Discrete Comput. Geom.} \textbf{65} (2021), 800--855.
+\href{https://doi.org/10.1007/s00454-019-00153-3}
+{doi:10.1007/s00454-019-00153-3}.
+
+\bibitem{GSurvey}
+R.~Greenfeld,
+Translational tilings: structured or wild?,
+\emph{Proceedings of the International Congress of Mathematicians
+2026}, vol.~3, 76--96.
+\href{https://doi.org/10.1137/25M1801694}{doi:10.1137/25M1801694}.
+\href{https://arxiv.org/abs/2509.25576}{arXiv:2509.25576}.
+
+\end{thebibliography}
+\end{document}

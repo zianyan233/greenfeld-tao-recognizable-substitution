@@ -1,0 +1,27 @@
+{
+  "title": "A recognizable substitution for a Greenfeld–Tao tiling",
+  "status": "preprint",
+  "authors": [
+    {
+      "name": "Yuanhongde Wang",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-15",
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "problemSources": [
+    {
+      "label": "Annals of Mathematics 200 (2024) · §10.6, Question 10.9, author PDF p. 48",
+      "url": "https://arxiv.org/pdf/2211.15847v3#page=48"
+    },
+    {
+      "label": "Annals of Mathematics · Source paper",
+      "url": "https://doi.org/10.4007/annals.2024.200.1.5"
+    }
+  ],
+  "verification": "Lean 4.33.1 verifies the finite child-carry and state arithmetic under stated digit laws; eight named independent-import checks. The encoding, recognizability and full hull argument are in the preprint.",
+  "aiDisclosure": "AI tools materially assisted the research, proof checks and preparation. The preprint has not undergone external journal peer review."
+}

@@ -1,0 +1,8 @@
+'GTCarry.carry_bound' depends on axioms: [propext]
+'GTCarry.remainder_bound' does not depend on any axioms
+'GTCarry.child_argument' depends on axioms: [propext]
+'GTCarry.child_digit' depends on axioms: [propext]
+'GTCarry.child_residue' depends on axioms: [propext]
+'GTCarry.site_digit_positive' depends on axioms: [propext]
+'GTCarry.child_correct' depends on axioms: [propext, Quot.sound]
+'GTCarry.state_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
